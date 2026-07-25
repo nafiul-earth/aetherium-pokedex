@@ -286,40 +286,8 @@ For every changed interaction, verify:
 
 Give icon-only controls an accessible label or equivalent text.
 
-# Workflow D: Change Gemini or server behavior
 
-## Current architecture
-
-The Express server exposes:
-
-- `POST /api/gemini/analyze`
-- `POST /api/gemini/team-resonance`
-
-The frontend calls these through `src/lib/aethericApi.ts`.
-
-On GitHub Pages, the Express routes do not exist. Frontend calls must therefore continue to return procedural fallbacks instead of breaking the UI.
-
-## Rules
-
-- Keep `GEMINI_API_KEY` on the server.
-- Validate request bodies before generation.
-- Keep server response schemas synchronized with TypeScript response interfaces.
-- Preserve deterministic fallbacks for missing keys, network failures, invalid responses, and static hosting.
-- Parse structured output defensively.
-- Do not remove authored static lore in favor of an unnecessary API call.
-- Avoid exposing full team or catalogue data when only selected fields are needed.
-- Keep generated text concise enough for the existing UI.
-
-When changing an AI response shape, update:
-
-1. `server.ts` response schema
-2. `src/types.ts`
-3. `src/lib/aethericFallbacks.ts`
-4. `src/lib/aethericApi.ts`
-5. consuming components
-6. any authored static `lore` examples
-
-# Workflow E: Build and deployment
+# Workflow D: Build and deployment
 
 ## Development
 
